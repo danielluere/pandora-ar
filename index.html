@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Experiencia AR - Pandora</title>
+
+<!-- Librería A-Frame -->
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+
+<!-- Librería AR.js con reconocimiento NFT -->
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .arjs-loader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .arjs-loader div {
+        color: white;
+        font-family: Arial;
+        font-size: 18px;
+        text-align: center;
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- Pantalla de carga -->
+<div class="arjs-loader">
+    <div>
+        Cargando experiencia AR...<br>
+        Espera unos segundos.
+    </div>
+</div>
+
+<!-- Escena de realidad aumentada -->
+<a-scene
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; precision: medium;"
+    embedded
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+>
+
+    <!-- Reconocimiento de nuestra imagen NFT -->
+    <a-nft
+        type="nft"
+        url="./markers/imagen1"
+        smooth="true"
+        smoothCount="10"
+        smoothTolerance="0.01"
+        smoothThreshold="5"
+    >
+
+        <!-- Modelo 3D Pandora -->
+        <a-entity
+            gltf-model="./models/Pandora1AR.glb"
+            position="50 150 0"
+            rotation="0 0 0"
+            scale="5 5 5"
+        >
+        </a-entity>
+
+    </a-nft>
+
+    <!-- Cámara del teléfono -->
+    <a-entity camera></a-entity>
+
+</a-scene>
+
+<script>
+    window.addEventListener("arjs-nft-loaded", function () {
+        document.querySelector(".arjs-loader").style.display = "none";
+    });
+</script>
+
+</body>
+</html>
